@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#060B18" android:pathData="M0,0h108v108h-108z" />
+    <path android:fillColor="#0F1C36" android:pathData="M12,12 L96,12 Q102,12 102,18 L102,90 Q102,96 96,96 L12,96 Q6,96 6,90 L6,18 Q6,12 12,12 Z" />
+    <path android:fillColor="#182C52" android:pathData="M14,14 L94,14 Q98,14 98,18 L98,48 Q54,60 10,48 L10,18 Q10,14 14,14 Z" />
+    <path android:strokeColor="#38BDF8" android:strokeWidth="3.2" android:fillColor="#1438BDF8" android:pathData="M54,18 L85,36 L85,72 L54,90 L23,72 L23,36 Z" />
+    <path android:fillColor="#10B981" android:pathData="M54,29 C65,29 71,35 71,42 L62.5,42 C62.5,38 59.5,35.5 54,35.5 C48.5,35.5 45.5,38 45.5,41 C45.5,44 48.5,46 56.5,48 C66.5,50 72,54.5 72,62.5 C72,71 64.5,77 54,77 C42.5,77 36,71 36,62.5 L44.5,62.5 C44.5,66.5 48,69.5 54,69.5 C60,69.5 63.5,66.5 63.5,62.5 C63.5,59 60,57 52,55 C42.5,53 37,49 37,41 C37,33.5 43.5,29 54,29 Z" />
+    <path android:fillColor="#38BDF8" android:pathData="M54,13 a5,5 0 1,0 0,10 a5,5 0 1,0 0,-10 Z" />
+    <!-- Glowing Gold/Emerald NEW Release Badge Ribbon -->
+    <path android:fillColor="#F59E0B" android:pathData="M62,10 L96,10 Q100,10 100,14 L100,32 Q100,36 96,36 L62,36 Q58,36 58,32 L58,14 Q58,10 62,10 Z" />
+    <path android:strokeColor="#FEF08A" android:strokeWidth="1.5" android:fillColor="#00000000" android:pathData="M63,11.5 L95,11.5 Q98.5,11.5 98.5,15 L98.5,31 Q98.5,34.5 95,34.5 L63,34.5 Q59.5,34.5 59.5,31 L59.5,15 Q59.5,11.5 63,11.5 Z" />
+    <!-- Star / Sparkle inside badge -->
+    <path android:fillColor="#090F1A" android:pathData="M79,15 L81.5,20.5 L87.5,21 L83,25 L84.5,31 L79,27.8 L73.5,31 L75,25 L70.5,21 L76.5,20.5 Z" />
+</vector>

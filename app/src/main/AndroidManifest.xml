@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application
+        android:allowBackup="false"
+        android:label="Souly OS"
+        android:icon="@drawable/ic_souly_launcher_new"
+        android:roundIcon="@drawable/ic_souly_launcher_new"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <activity android:name=".ui.MainActivity" android:exported="true" />
+
+        <!-- Launcher Alias WITH NEW Release Badge (default ON for v2.4) -->
+        <activity-alias
+            android:name=".ui.LauncherNewBadge"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_souly_launcher_new"
+            android:roundIcon="@drawable/ic_souly_launcher_new"
+            android:label="Souly OS ★"
+            android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Clean Launcher Alias (enabled when user dismisses NEW badge) -->
+        <activity-alias
+            android:name=".ui.LauncherClean"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_souly_launcher_clean"
+            android:roundIcon="@drawable/ic_souly_launcher_clean"
+            android:label="Souly OS"
+            android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- AND-2: Transparent Glassmorphic BottomSheet Popup for Notification / Report / Task Details -->
+        <activity
+            android:name=".ui.NotificationDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MaterialComponents.DayNight.Dialog" />
+
+        <activity android:name=".engines.browser.EmbeddedWebAutomationActivity" android:exported="false" />
+
+        <service android:name=".core.service.SoulyCoreForegroundService" android:exported="false" />
+
+        <service android:name=".engines.notifications.SoulyNotificationListener"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <service android:name=".engines.automation.SoulyAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <receiver android:name=".engines.telephony.IncomingCallReceiver" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.PHONE_STATE" /></intent-filter>
+        </receiver>
+
+        <receiver android:name=".engines.sms.SmsReceiver" android:exported="true">
+            <intent-filter android:priority="999"><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>
+        </receiver>
+
+        <receiver android:name=".core.service.BootCompletedReceiver" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+
+        <receiver android:name=".engines.notifications.SoulyNotificationActionReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.souly.hands.ACTION_NOTIF_BTN" />
+                <action android:name="com.souly.hands.ACTION_NOTIF_REPLY" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".engines.automation.KillSwitchReceiver" android:exported="false">
+            <intent-filter><action android:name="com.souly.hands.ACTION_KILL_SWITCH" /></intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

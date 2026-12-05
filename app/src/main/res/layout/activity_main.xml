@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#060B18"
+    android:layoutDirection="rtl">
+
+    <!-- 3D Glassmorphic Top Brand Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:background="#0B1324">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="10dp">
+            <ImageView
+                android:id="@+id/ivBrandLogo"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_souly_launcher_new"
+                android:contentDescription="Souly OS" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Souly OS" android:textColor="#F8FAFC" android:textSize="20sp" android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvNewVersionBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="✨ NEW v2.5"
+                        android:textColor="#060B18"
+                        android:textSize="10.5sp"
+                        android:textStyle="bold"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_new_badge" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/tvSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="الإصدار 2.5.0 · حماية وأتمتة ذكية 3D"
+                    android:textColor="#94A3B8"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/tvConnPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● متصل"
+                android:textColor="#10B981"
+                android:textSize="11.5sp"
+                android:textStyle="bold"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:background="@drawable/bg_glass_3d_card" />
+        </LinearLayout>
+
+        <!-- 3D Glass Telemetry Hero Strip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_glass_hero"
+            android:elevation="6dp"
+            android:padding="12dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvMetricBatt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--%" android:textColor="#38BDF8" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="البطارية" android:textColor="#94A3B8" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvMetricRam" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-- MB" android:textColor="#10B981" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="رام متاح" android:textColor="#94A3B8" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvMetricPerms" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0/8" android:textColor="#F59E0B" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الصلاحيات" android:textColor="#94A3B8" android:textSize="11sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvMetricPing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-- ms" android:textColor="#A78BFA" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الاستجابة" android:textColor="#94A3B8" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Scrollable Animated Tab Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="14dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- TAB 1: Health & 8 Permissions -->
+            <LinearLayout android:id="@+id/tabHealth" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="12dp">
+                    <Button android:id="@+id/btnGrantAllRuntime" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:text="تفعيل صلاحيات النظام" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/bg_btn_primary" android:layout_marginEnd="6dp" />
+                    <Button android:id="@+id/btnPingNow" android:layout_width="wrap_content" android:layout_height="46dp" android:text="اختبار الاتصال" android:textColor="#38BDF8" android:textSize="13sp" android:paddingStart="14dp" android:paddingEnd="14dp" android:background="@drawable/bg_btn_outline" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/permCardsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- TAB 2 (AND-2): Notifications, Reports & Live Tasks Inbox -->
+            <LinearLayout android:id="@+id/tabInbox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="صندوق الإشعارات والتقارير وتتبع المهام" android:textColor="#38BDF8" android:textSize="16sp" android:textStyle="bold" android:paddingBottom="10dp" />
+                <Button android:id="@+id/btnTestProgressNotif" android:layout_width="match_parent" android:layout_height="46dp" android:text="تجربة إشعار ProgressBar + Popup الآن 🎈" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_primary" android:layout_marginBottom="12dp" />
+                <LinearLayout android:id="@+id/inboxContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- TAB 3: Human Control & Web Shortcuts -->
+            <LinearLayout android:id="@+id/tabCommands" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مختبر التحكم البشري والوصول لـ Hub" android:textColor="#38BDF8" android:textSize="16sp" android:textStyle="bold" android:paddingBottom="10dp" />
+                <Button android:id="@+id/btnKillSwitch" android:layout_width="match_parent" android:layout_height="48dp" android:text="🛑 إيقاف طارئ لكل الأتمتة (Kill Switch)" android:textColor="#FFFFFF" android:textStyle="bold" android:background="@drawable/bg_btn_danger" android:layout_marginBottom="10dp" />
+                <Button android:id="@+id/btnOpenWebConsole" android:layout_width="match_parent" android:layout_height="46dp" android:text="فتح غرفة القيادة (Souly Hub)" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_primary" android:layout_marginBottom="8dp" />
+                <Button android:id="@+id/btnTestDumpTree" android:layout_width="match_parent" android:layout_height="46dp" android:text="قراءة عناصر الشاشة الحالية (Dump Tree)" android:textColor="#38BDF8" android:background="@drawable/bg_btn_outline" android:layout_marginBottom="8dp" />
+                <Button android:id="@+id/btnTestListApps" android:layout_width="match_parent" android:layout_height="46dp" android:text="فحص التطبيقات المثبتة على الهاتف" android:textColor="#38BDF8" android:background="@drawable/bg_btn_outline" android:layout_marginBottom="10dp" />
+                <TextView android:id="@+id/tvCommandOutput" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glass_3d_card" android:padding="12dp" android:text="نتيجة الفحص ستظهر هنا..." android:textColor="#CBD5E1" android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- TAB 4: Voice & IVR Lab -->
+            <LinearLayout android:id="@+id/tabIvr" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مختبر الكول سنتر والـ IVR الصوتي" android:textColor="#38BDF8" android:textSize="16sp" android:textStyle="bold" android:paddingBottom="10dp" />
+                <EditText android:id="@+id/etIvrText" android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_input" android:padding="12dp" android:text="مرحباً بك في منظومة سولي، الإصدار 2.4 يعمل بنجاح" android:textColor="#F8FAFC" android:layout_marginBottom="10dp" />
+                <Button android:id="@+id/btnTestIvrTts" android:layout_width="match_parent" android:layout_height="48dp" android:text="تشغيل النص عبر TTS ومكبر الصوت" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_primary" />
+            </LinearLayout>
+
+            <!-- TAB 5: Settings, Release Notes & Anti-Kill -->
+            <LinearLayout android:id="@+id/tabSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="إعدادات الربط والاحتفال بالإصدار" android:textColor="#38BDF8" android:textSize="16sp" android:textStyle="bold" android:paddingBottom="10dp" />
+                <EditText android:id="@+id/etServerUrl" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input" android:padding="12dp" android:textColor="#F8FAFC" android:layout_marginBottom="8dp" />
+                <EditText android:id="@+id/etDeviceToken" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input" android:padding="12dp" android:hint="Bearer Token (اختياري)" android:textColor="#F8FAFC" android:textColorHint="#64748B" android:layout_marginBottom="10dp" />
+                <Button android:id="@+id/btnSaveConfig" android:layout_width="match_parent" android:layout_height="46dp" android:text="حفظ إعدادات الربط" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_primary" android:layout_marginBottom="8dp" />
+                <Button android:id="@+id/btnShowReleasePopup" android:layout_width="match_parent" android:layout_height="46dp" android:text="عرض بوب أب مميزات الإصدار 2.5 🎈" android:textColor="#F59E0B" android:background="@drawable/bg_btn_outline" android:layout_marginBottom="8dp" />
+                <Button android:id="@+id/btnBatterySettings" android:layout_width="match_parent" android:layout_height="46dp" android:text="استثناء توفير البطارية (ColorOS)" android:textColor="#38BDF8" android:background="@drawable/bg_btn_outline" />
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- 3D Glass Bottom Navigation -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_bottom_nav"
+        android:elevation="12dp">
+        <Button android:id="@+id/navHealth" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="الصحة" android:textSize="11sp" android:textColor="#38BDF8" android:background="@android:color/transparent" />
+        <Button android:id="@+id/navInbox" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="الوارد" android:textSize="11sp" android:textColor="#94A3B8" android:background="@android:color/transparent" />
+        <Button android:id="@+id/navCommands" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="التحكم" android:textSize="11sp" android:textColor="#94A3B8" android:background="@android:color/transparent" />
+        <Button android:id="@+id/navIvr" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="الصوت" android:textSize="11sp" android:textColor="#94A3B8" android:background="@android:color/transparent" />
+        <Button android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="الإعدادات" android:textSize="11sp" android:textColor="#94A3B8" android:background="@android:color/transparent" />
+    </LinearLayout>
+</LinearLayout>
