@@ -80,8 +80,8 @@ class DtmfGoertzelDetector(private val context: Context) {
         }
 
         private fun goertzelPower(samples: ShortArray, count: Int, targetFreq: Double): Double {
-            val k = (0.5 + (count * targetFreq) / SAMPLE_RATE).roundToInt()
-            val omega = (2.0 * PI * k) / count
+            // Exact-frequency generalized Goertzel (zero bin-rounding error)
+            val omega = (2.0 * PI * targetFreq) / SAMPLE_RATE
             val coeff = 2.0 * cos(omega)
             var s0: Double
             var s1 = 0.0

@@ -35,7 +35,7 @@ import org.json.JSONObject
 class MainActivity : AppCompatActivity() {
 
     companion object {
-        const val CURRENT_VERSION_TAG = "2.5.0"
+        const val CURRENT_VERSION_TAG = "2.6.1"
     }
 
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -200,7 +200,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         card.addView(TextView(this).apply {
-            text = "🎈🎉 مبروك! إصدار جديد Souly OS v2.5.0 ✨"
+            text = "🎈🎉 مبروك! إصدار جديد Souly OS v2.6.1 Pro ✨"
             setTextColor(Color.parseColor("#F59E0B"))
             textSize = 18f
             setTypeface(null, android.graphics.Typeface.BOLD)
@@ -214,7 +214,7 @@ class MainActivity : AppCompatActivity() {
                    "• المهمة AND-3: زر الطوارئ الأحمر (Kill Switch) في التطبيق وشريط الإشعارات\n" +
                    "• حماية اللمس البشري (Human Priority Pause 15s) لمنع تعارض الأتمتة مع يدك\n" +
                    "• حارس الأمان (Action Guardrails) لإيقاف أي نقرة مالية أو حذف وطلب موافقتك\n" +
-                   "• تطور بصري 3D Glass جديد بتدرج زمردي-بنفسجي للإصدار 2.5"
+                   "• تطور بصري 3D Glass Neon سماوي-بنفسجي-ذهبي للإصدار 2.6.1 + تجميد الشاشة screen_lock بزر طوارئ أحمر + running_apps + كاشف DTMF Goertzel دقيق 100% + سد ثغرة التكرار اللانهائي"
             setTextColor(Color.parseColor("#E2E8F0"))
             textSize = 13.5f
             setLineSpacing(6f, 1.15f)

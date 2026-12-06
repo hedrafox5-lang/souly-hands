@@ -138,7 +138,7 @@ class CommandPoller(private val context: Context, private val api: HubApiClient)
             }
             return JSONObject()
                 .put("ok", true)
-                .put("version", "2.6.0")
+                .put("version", "2.6.1")
                 .put("accessibility_connected", acc != null)
                 .put("overlay_permission", hasOverlay)
                 .put("screen_locked", ScreenLockOverlayManager.isLocked)

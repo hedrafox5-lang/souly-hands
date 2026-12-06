@@ -12,8 +12,8 @@ android {
         applicationId = "com.souly.hands"
         minSdk = 26
         targetSdk = 27
-        versionCode = 260
-        versionName = "2.6.0"
+        versionCode = 261
+        versionName = "2.6.1"
     }
 
     buildTypes {
