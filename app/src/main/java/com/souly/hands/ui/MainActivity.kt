@@ -134,7 +134,7 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.btnTestIvrTts).setOnClickListener {
             val txt = findViewById<EditText>(R.id.etIvrText).text.toString()
-            IvrCallClientEngine(this).speakPrompt(txt.ifBlank { "اختبار صوت سولي" })
+            IvrCallClientEngine.speakPrompt(this, txt.ifBlank { "اختبار صوت سولي" })
         }
         val btnKill = findViewById<Button>(R.id.btnKillSwitch)
         btnKill.setOnClickListener {

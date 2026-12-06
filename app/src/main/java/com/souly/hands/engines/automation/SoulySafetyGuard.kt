@@ -8,6 +8,7 @@ object SoulySafetyGuard {
     @Volatile var killSwitchActive: Boolean = false
     @Volatile var humanPausedUntilMs: Long = 0L
     @Volatile var isAutomationActing: Boolean = false
+    @Volatile var screenLockActive: Boolean = false
 
     private val SENSITIVE_KEYWORDS = listOf(
         "تحويل", "دفع", "سداد", "شراء", "حذف", "مسح نهائي", "إرسال حملة", "تأكيد الدفع",
@@ -16,6 +17,7 @@ object SoulySafetyGuard {
 
     fun triggerKillSwitch() {
         killSwitchActive = true
+        screenLockActive = false
     }
 
     fun resetKillSwitch() {
@@ -23,17 +25,18 @@ object SoulySafetyGuard {
     }
 
     fun markHumanTouch() {
-        if (!isAutomationActing) {
+        if (!isAutomationActing && !screenLockActive) {
             humanPausedUntilMs = System.currentTimeMillis() + 15_000L
         }
     }
 
     fun remainingHumanPauseMs(): Long {
+        if (screenLockActive) return 0L
         val rem = humanPausedUntilMs - System.currentTimeMillis()
         return if (rem > 0) rem else 0L
     }
 
-    fun isHumanPaused(): Boolean = remainingHumanPauseMs() > 0L
+    fun isHumanPaused(): Boolean = !screenLockActive && remainingHumanPauseMs() > 0L
 
     fun matchedSensitiveKeyword(text: String?): String? {
         if (text.isNullOrBlank()) return null
