@@ -6,7 +6,10 @@ import android.provider.Settings
 import com.souly.hands.engines.automation.ScreenLockOverlayManager
 import com.souly.hands.engines.automation.SoulyAccessibilityService
 import com.souly.hands.engines.automation.SoulySafetyGuard
+import com.souly.hands.engines.automation.TwteLocalRunner
+import com.souly.hands.engines.hardware.RamGuardianService
 import com.souly.hands.engines.hardware.TelemetryCollector
+import com.souly.hands.engines.security.SoulyDeviceAdminReceiver
 import com.souly.hands.engines.notifications.SoulyRichNotificationManager
 import com.souly.hands.engines.telephony.DtmfGoertzelDetector
 import com.souly.hands.engines.telephony.IvrCallClientEngine
@@ -122,6 +125,24 @@ class CommandPoller(private val context: Context, private val api: HubApiClient)
             }
             return JSONObject().put("ok", allPass).put("goertzel_self_test", results)
         }
+        if (actLower == "device_admin_status") {
+            return SoulyDeviceAdminReceiver.getStatus(context)
+        }
+        if (actLower == "device_admin_lock") {
+            return SoulyDeviceAdminReceiver.lockNow(context)
+        }
+        if (actLower == "ram_sweep" || actLower == "ram_boost") {
+            return RamGuardianService.sweepNow(context, p.optString("trigger", "remote"), p.optBoolean("force", true))
+        }
+        if (actLower == "ram_policy_sync") {
+            return RamGuardianService.syncPolicy(context, p)
+        }
+        if (actLower == "ram_status") {
+            return RamGuardianService.getStatus(context)
+        }
+        if (actLower == "twt_run" || actLower == "run_twt") {
+            return TwteLocalRunner(context, api).runPlaybook(p)
+        }
         if (actLower == "verify_9tools") {
             val hasOverlay = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context)
             val running = SoulyAccessibilityService.collectRunningApps(context, 5)
@@ -138,7 +159,10 @@ class CommandPoller(private val context: Context, private val api: HubApiClient)
             }
             return JSONObject()
                 .put("ok", true)
-                .put("version", "2.6.1")
+                .put("version", "2.7.0")
+                .put("device_admin_active", SoulyDeviceAdminReceiver.isActive(context))
+                .put("m13_ram_guardian", true)
+                .put("twte_local_runner", true)
                 .put("accessibility_connected", acc != null)
                 .put("overlay_permission", hasOverlay)
                 .put("screen_locked", ScreenLockOverlayManager.isLocked)

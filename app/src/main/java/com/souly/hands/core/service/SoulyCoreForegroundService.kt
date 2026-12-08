@@ -8,6 +8,7 @@ import androidx.core.app.NotificationCompat
 import com.souly.hands.core.network.CommandPoller
 import com.souly.hands.core.network.HubApiClient
 import com.souly.hands.engines.automation.KillSwitchReceiver
+import com.souly.hands.engines.hardware.RamGuardianService
 import com.souly.hands.engines.notifications.SoulyRichNotificationManager
 import kotlinx.coroutines.*
 
@@ -20,7 +21,7 @@ class SoulyCoreForegroundService : Service() {
         createChannel()
         SoulyRichNotificationManager(this).ensureChannels()
         val notif = NotificationCompat.Builder(this, "souly_core")
-            .setContentTitle("Souly OS v2.5 نشط · حماية وأتمتة 24/7")
+            .setContentTitle("Souly OS v2.7.0 Pro نشط · M13 حارس الرام + TWTE 24/7")
             .setContentText("متصل بـ Souly Hub — مراقبة حية 24/7")
             .setSmallIcon(android.R.drawable.ic_menu_compass)
             .setOngoing(true)
@@ -37,6 +38,13 @@ class SoulyCoreForegroundService : Service() {
         startForeground(1001, notif)
         poller = CommandPoller(this, HubApiClient(this))
         poller.start(scope)
+        scope.launch(Dispatchers.IO) {
+            delay(20_000L)
+            while (isActive) {
+                try { RamGuardianService.runPeriodicTick(this@SoulyCoreForegroundService) } catch (_: Exception) {}
+                delay(60_000L)
+            }
+        }
     }
 
     private fun createChannel() {

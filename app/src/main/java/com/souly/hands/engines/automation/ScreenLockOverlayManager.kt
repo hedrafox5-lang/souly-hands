@@ -27,6 +27,7 @@ object ScreenLockOverlayManager {
     private var shieldView: View? = null
     private var shieldParams: WindowManager.LayoutParams? = null
     private var cancelButtonView: View? = null
+    private var topPillView: TextView? = null
     private var autoUnlockRunnable: Runnable? = null
 
     @Volatile
@@ -133,6 +134,7 @@ object ScreenLockOverlayManager {
                 shieldView = shield
                 shieldParams = sParams
                 cancelButtonView = cancelBtn
+                topPillView = topPill
                 isLocked = true
                 SoulySafetyGuard.screenLockActive = true
                 SoulySafetyGuard.humanPausedUntilMs = 0L
@@ -155,6 +157,13 @@ object ScreenLockOverlayManager {
             .put("screen_locked", true)
             .put("bypass_human_pause", true)
             .put("auto_unlock_sec", timeoutSec)
+    }
+
+    fun updateBanner(bannerText: String) {
+        if (!isLocked) return
+        mainHandler.post {
+            topPillView?.text = bannerText
+        }
     }
 
     fun unlock(context: Context): JSONObject {
@@ -202,6 +211,7 @@ object ScreenLockOverlayManager {
             try { wm.removeView(it) } catch (_: Exception) {}
         }
         cancelButtonView = null
+        topPillView = null
         shieldView = null
         shieldParams = null
         isLocked = false

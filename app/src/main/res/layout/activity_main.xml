@@ -39,7 +39,7 @@
                         android:id="@+id/tvNewVersionBadge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="✨ NEW v2.6.1"
+                        android:text="✨ NEW v2.7"
                         android:textColor="#060B18"
                         android:textSize="10.5sp"
                         android:textStyle="bold"
@@ -54,7 +54,7 @@
                     android:id="@+id/tvSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="الإصدار 2.6.1 · تحكم 3D نيون + تجميد الشاشة + IVR"
+                    android:text="الإصدار 2.7.0 Pro · M13 حارس الرام + TWTE + مدير الجهاز"
                     android:textColor="#94A3B8"
                     android:textSize="11.5sp" />
             </LinearLayout>
@@ -90,7 +90,7 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="رام متاح" android:textColor="#94A3B8" android:textSize="11sp" />
             </LinearLayout>
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                <TextView android:id="@+id/tvMetricPerms" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0/8" android:textColor="#F59E0B" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvMetricPerms" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0/9" android:textColor="#F59E0B" android:textSize="16sp" android:textStyle="bold" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الصلاحيات" android:textColor="#94A3B8" android:textSize="11sp" />
             </LinearLayout>
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
@@ -117,6 +117,16 @@
                     <Button android:id="@+id/btnGrantAllRuntime" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:text="تفعيل صلاحيات النظام" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/bg_btn_primary" android:layout_marginEnd="6dp" />
                     <Button android:id="@+id/btnPingNow" android:layout_width="wrap_content" android:layout_height="46dp" android:text="اختبار الاتصال" android:textColor="#38BDF8" android:textSize="13sp" android:paddingStart="14dp" android:paddingEnd="14dp" android:background="@drawable/bg_btn_outline" />
                 </LinearLayout>
+                <Button
+                    android:id="@+id/btnRamTurboBoost"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="⚡ تنظيف فوري للرام (M13 Turbo Boost)"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_btn_turbo"
+                    android:layout_marginBottom="10dp" />
                 <LinearLayout android:id="@+id/permCardsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
             </LinearLayout>
 
@@ -140,7 +150,7 @@
             <!-- TAB 4: Voice & IVR Lab -->
             <LinearLayout android:id="@+id/tabIvr" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="مختبر الكول سنتر والـ IVR الصوتي" android:textColor="#38BDF8" android:textSize="16sp" android:textStyle="bold" android:paddingBottom="10dp" />
-                <EditText android:id="@+id/etIvrText" android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_input" android:padding="12dp" android:text="مرحباً بك في منظومة سولي، الإصدار 2.6.1 يعمل بنجاح" android:textColor="#F8FAFC" android:layout_marginBottom="10dp" />
+                <EditText android:id="@+id/etIvrText" android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_input" android:padding="12dp" android:text="مرحباً بك في منظومة سولي، الإصدار 2.7.0 Pro يعمل بنجاح" android:textColor="#F8FAFC" android:layout_marginBottom="10dp" />
                 <Button android:id="@+id/btnTestIvrTts" android:layout_width="match_parent" android:layout_height="48dp" android:text="تشغيل النص عبر TTS ومكبر الصوت" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_primary" />
             </LinearLayout>
 
@@ -150,7 +160,7 @@
                 <EditText android:id="@+id/etServerUrl" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input" android:padding="12dp" android:textColor="#F8FAFC" android:layout_marginBottom="8dp" />
                 <EditText android:id="@+id/etDeviceToken" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_input" android:padding="12dp" android:hint="Bearer Token (اختياري)" android:textColor="#F8FAFC" android:textColorHint="#64748B" android:layout_marginBottom="10dp" />
                 <Button android:id="@+id/btnSaveConfig" android:layout_width="match_parent" android:layout_height="46dp" android:text="حفظ إعدادات الربط" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_primary" android:layout_marginBottom="8dp" />
-                <Button android:id="@+id/btnShowReleasePopup" android:layout_width="match_parent" android:layout_height="46dp" android:text="عرض بوب أب مميزات الإصدار 2.6.1 🎈" android:textColor="#F59E0B" android:background="@drawable/bg_btn_outline" android:layout_marginBottom="8dp" />
+                <Button android:id="@+id/btnShowReleasePopup" android:layout_width="match_parent" android:layout_height="46dp" android:text="عرض بوب أب مميزات الإصدار 2.7.0 Pro 🎈" android:textColor="#F59E0B" android:background="@drawable/bg_btn_outline" android:layout_marginBottom="8dp" />
                 <Button android:id="@+id/btnBatterySettings" android:layout_width="match_parent" android:layout_height="46dp" android:text="استثناء توفير البطارية (ColorOS)" android:textColor="#38BDF8" android:background="@drawable/bg_btn_outline" />
             </LinearLayout>
         </FrameLayout>

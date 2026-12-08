@@ -25,7 +25,9 @@ import com.souly.hands.core.service.SoulyCoreForegroundService
 import com.souly.hands.engines.automation.SoulyAccessibilityService
 import com.souly.hands.engines.automation.SoulySafetyGuard
 import com.souly.hands.engines.browser.EmbeddedWebAutomationActivity
+import com.souly.hands.engines.hardware.RamGuardianService
 import com.souly.hands.engines.hardware.TelemetryCollector
+import com.souly.hands.engines.security.SoulyDeviceAdminReceiver
 import com.souly.hands.engines.notifications.SoulyRichNotificationManager
 import com.souly.hands.engines.telephony.IvrCallClientEngine
 import kotlinx.coroutines.*
@@ -35,7 +37,7 @@ import org.json.JSONObject
 class MainActivity : AppCompatActivity() {
 
     companion object {
-        const val CURRENT_VERSION_TAG = "2.6.1"
+        const val CURRENT_VERSION_TAG = "2.7.0"
     }
 
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -91,6 +93,22 @@ class MainActivity : AppCompatActivity() {
             ActivityCompat.requestPermissions(this, runtimePerms, 2026)
         }
         findViewById<Button>(R.id.btnPingNow).setOnClickListener { pingServerLive() }
+        findViewById<Button>(R.id.btnRamTurboBoost).setOnClickListener {
+            uiScope.launch(Dispatchers.IO) {
+                val res = RamGuardianService.sweepNow(this@MainActivity, "ui_turbo_boost", true)
+                val freed = res.optInt("freed_mb", 0)
+                val killed = res.optInt("killed_count", 0)
+                val freeAfter = res.optInt("free_after_mb", 0)
+                withContext(Dispatchers.Main) {
+                    refreshHealthDashboard()
+                    Toast.makeText(
+                        this@MainActivity,
+                        "⚡ M13 Turbo Boost: تم تحرير +${freed}MB وإغلاق $killed تطبيق خلفية (المتاح: ${freeAfter}MB)",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
 
         findViewById<Button>(R.id.btnTestProgressNotif).setOnClickListener {
             val sample = JSONObject().apply {
@@ -200,7 +218,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         card.addView(TextView(this).apply {
-            text = "🎈🎉 مبروك! إصدار جديد Souly OS v2.6.1 Pro ✨"
+            text = "🎈🎉 مبروك! إصدار جديد Souly OS v2.7.0 Pro ✨"
             setTextColor(Color.parseColor("#F59E0B"))
             textSize = 18f
             setTypeface(null, android.graphics.Typeface.BOLD)
@@ -214,7 +232,10 @@ class MainActivity : AppCompatActivity() {
                    "• المهمة AND-3: زر الطوارئ الأحمر (Kill Switch) في التطبيق وشريط الإشعارات\n" +
                    "• حماية اللمس البشري (Human Priority Pause 15s) لمنع تعارض الأتمتة مع يدك\n" +
                    "• حارس الأمان (Action Guardrails) لإيقاف أي نقرة مالية أو حذف وطلب موافقتك\n" +
-                   "• تطور بصري 3D Glass Neon سماوي-بنفسجي-ذهبي للإصدار 2.6.1 + تجميد الشاشة screen_lock بزر طوارئ أحمر + running_apps + كاشف DTMF Goertzel دقيق 100% + سد ثغرة التكرار اللانهائي"
+                   "• وحدة M13 الجديدة: حارس الرام والعمليات (RAM & Process Guardian) بتنظيف ذكي تلقائي وزر ⚡ M13 Turbo Boost بضغطة واحدة\n" +
+                   "• تفعيل صلاحية مدير الجهاز (Device Admin) مع بطاقة تفعيل مخصصة وقفل شاشة آمن فوري\n" +
+                   "• محرك TWTE المحلي (Zero-Token Runner) لتنفيذ Playbooks محلياً بمحاكاة بشرية وشفاء ذاتي تلقائي\n" +
+                   "• تطور بصري 3D Glass Turbo زمردي-سماوي-نيون للإصدار 2.7.0 Pro + كامل مميزات 2.6.1"
             setTextColor(Color.parseColor("#E2E8F0"))
             textSize = 13.5f
             setLineSpacing(6f, 1.15f)
@@ -356,7 +377,8 @@ class MainActivity : AppCompatActivity() {
             Triple("E06 · التخزين والملفات", hasPerm(Manifest.permission.READ_EXTERNAL_STORAGE) && hasPerm(Manifest.permission.WRITE_EXTERNAL_STORAGE)) { ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE), 103) },
             Triple("E06 · الكاميرا", hasPerm(Manifest.permission.CAMERA)) { ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), 104) },
             Triple("E07 · الموقع الجغرافي (GPS)", hasPerm(Manifest.permission.ACCESS_FINE_LOCATION)) { ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 105) },
-            Triple("E04 · الظهور فوق التطبيقات (Overlay)", Settings.canDrawOverlays(this)) { startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))) }
+            Triple("E04 · الظهور فوق التطبيقات (Overlay)", Settings.canDrawOverlays(this)) { startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))) },
+            Triple("M13 · مدير الجهاز (Device Admin)", SoulyDeviceAdminReceiver.isActive(this)) { startActivity(SoulyDeviceAdminReceiver.createActivationIntent(this)) }
         )
 
         val granted = checks.count { it.second }
