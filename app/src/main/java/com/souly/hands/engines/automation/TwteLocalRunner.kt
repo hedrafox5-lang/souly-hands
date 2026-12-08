@@ -34,7 +34,7 @@ class TwteLocalRunner(private val context: Context, private val api: HubApiClien
 
     private fun resolveTemplate(raw: String, vault: JSONObject, vars: JSONObject): String {
         if (!raw.contains("{{")) return raw
-        val regex = Regex("\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}")
+        val regex = Regex("""\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}""")
         return regex.replace(raw) { m ->
             val key = m.groupValues[1]
             when {
